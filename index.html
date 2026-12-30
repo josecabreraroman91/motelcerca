@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#842D43">
 <!-- MOTEL CERCA · © 2026 José Cabrera (orbepy). Todos los derechos reservados. Software propietario: prohibida su copia, modificación, distribución o uso para productos similares sin autorización escrita del titular (Ley 1328/98 de Derecho de Autor). Huella de autoría: MC-B99959955768 -->
-<title>Motel Cerca · Moteles cerca de vos en Gran Asunción</title>
+<title>Motel Cerca | Moteles cerca de vos: precios, fotos y cómo llegar</title>
 <meta name="author" content="MOTEL CERCA · orbepy">
 <meta name="copyright" content="© 2026 José Cabrera · MOTEL CERCA. Todos los derechos reservados.">
 <meta name="mc-firma" content="MC-B99959955768">
-<meta name="description" content="Moteles cerca de vos en Gran Asunción: ubicación, cómo llegar, contacto y precios.">
+<meta name="description" content="Encontrá el motel más cercano en Asunción, San Lorenzo, Luque y todo Gran Asunción. Precios por turno, fotos, teléfono y cómo llegar, sin registrarte.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Motel Cerca", "alternateName": "MotelCerca", "url": "https://motelcerca.orbepy.com/", "inLanguage": "es"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="marca/iconos-app/apple-touch-icon-180.png">
 <link rel="canonical" href="https://motelcerca.orbepy.com/">
@@ -25,8 +26,8 @@
 <link rel="icon" href="marca/iconos-app/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --mc-firma:"MC-B99959955768";
@@ -68,7 +69,7 @@ html.oscuro .bottom a.on{color:#E78AA2}
   .app{grid-template-columns:248px 1fr;height:100vh}
   main{padding-bottom:0;overflow:auto;height:100vh}
   .bottom{display:none}
-  .top .logo-mov{display:none}
+  .top .logo-mov,html.oscuro .top .logo-mov{display:none}
   .side{display:flex;flex-direction:column;gap:6px;padding:24px 16px;background:var(--burdeos);color:#fff;position:relative;overflow:hidden}
   .side::after{content:"";position:absolute;right:-90px;bottom:-60px;width:300px;height:300px;opacity:.07;
     background:url(marca/monograma-blanco.svg) center/contain no-repeat;pointer-events:none}
@@ -104,6 +105,7 @@ html.oscuro .hola h1 em{color:#E78AA2}
 .sec span{font-size:13px;color:var(--texto-2)}
 .tarjetas{display:grid;gap:14px}
 .card{display:grid;grid-template-columns:118px 1fr;gap:12px;background:var(--superficie);border-radius:var(--radio);padding:10px;box-shadow:var(--sombra);transition:transform .18s ease, box-shadow .18s}
+.tarjetas .card{content-visibility:auto;contain-intrinsic-size:auto 138px}
 .card:hover{transform:translateY(-2px)}
 @media (hover:hover) and (min-width:960px){.card.on{outline:2px solid var(--burdeos)}}
 .foto{position:relative;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#5b2232,#2a1418);aspect-ratio:1/1}
@@ -354,7 +356,8 @@ if(osc)document.documentElement.classList.add('oscuro');})();
     <div class="pie">Un sistema de orbepy⁠​‌​​‌‌​‌​‌​​​​‌‌​​‌​‌‌​‌​‌​​​​‌​​​‌‌‌​​‌​​‌‌‌​​‌​​‌‌‌​​‌​​‌‌​‌​‌​​‌‌‌​​‌​​‌‌‌​​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​‌‌‌​​‌‌​‌‌​​​‌‌‌​​​⁠</div>
   </aside>
 
-  <main id="vista"></main>
+  <main id="vista"><header class="top"><img class="logo-mov logo-claro" src="marca/logo-horizontal-claro.svg" alt="Motel Cerca"><img class="logo-mov logo-oscuro" src="marca/logo-horizontal-oscuro.svg" alt="Motel Cerca"><div class="top-der" style="height:42px"></div></header><section class="explorar"><div class="lista"><div class="hola"><span class="ubic">Gran Asunción</span><h1>Moteles <em>cerca</em><br>de vos</h1><p>Encontrá el más cercano, mirá sus datos y escribile directo.</p></div><div class="vacio" style="min-height:90vh">Cargando moteles…</div><nav class="por-ciudad" aria-label="Moteles por ciudad"><b>Moteles por ciudad</b><a href="moteles/aregua/">Areguá</a><a href="moteles/asuncion/">Asunción</a><a href="moteles/capiata/">Capiatá</a><a href="moteles/fernando-de-la-mora/">Fernando de la Mora</a><a href="moteles/ita-enramada/">Itá Enramada</a><a href="moteles/itaugua/">Itauguá</a><a href="moteles/j-augusto-saldivar/">J. Augusto Saldívar</a><a href="moteles/lambare/">Lambaré</a><a href="moteles/limpio/">Limpio</a><a href="moteles/luque/">Luque</a><a href="moteles/mariano-roque-alonso/">Mariano Roque Alonso</a><a href="moteles/nemby/">Ñemby</a><a href="moteles/san-antonio/">San Antonio</a><a href="moteles/san-lorenzo/">San Lorenzo</a><a href="moteles/villa-elisa/">Villa Elisa</a><a href="moteles/ypane/">Ypané</a></nav><nav class="por-ciudad" aria-label="Moteles cerca de un lugar"><b>Moteles cerca de</b><a href="moteles/cerca-de-la-terminal-de-asuncion/">Terminal</a><a href="moteles/cerca-del-mercado-4/">Mercado 4</a><a href="moteles/cerca-del-ips-central/">IPS Central</a><a href="moteles/cerca-de-multiplaza/">Multiplaza</a></nav></div></section></main>
+  <script>if(location.hash.length>2) document.getElementById('vista').innerHTML='<div class="vacio" style="padding-top:30vh">Cargando…</div>';if(function(){try{var t=JSON.parse(localStorage.getItem('mc-tema'))}catch(e){}return t==='oscuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches)}())document.documentElement.classList.add('oscuro');</script>
 
   <nav class="bottom">
     <a href="#/" data-nav="explorar"><svg class="i"><use href="#i-pin"/></svg>Explorar</a>
@@ -367,8 +370,6 @@ if(osc)document.documentElement.classList.add('oscuro');})();
 <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-label="Opciones" inert></div>
 
 <script src="config.js"></script>
-<script src="vendor/supabase-2.45.4.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 /* ===== Datos reales: se cargan de datos/moteles-app.json ===== */
 const MC_FIRMA = 'MC-B99959955768', MC_AUTOR = 'MOTEL CERCA · © 2026 José Cabrera (orbepy)';
@@ -398,6 +399,7 @@ function prepararMotel(m){
   m.descripcion = String(m.descripcion || '').slice(0, 600);
   const fh = Object.create(null); Object.entries(m.fotos_hab || {}).forEach(([k,v]) => { if(/^fotos\//.test(String(v))) fh[String(k).slice(0,60)] = String(v); }); m.fotos_hab = fh;
   m.fotos_fuente = String(m.fotos_fuente || '').slice(0, 60);
+  m.mini = /^mini\/[a-z0-9-]+\.webp$/i.test(String(m.mini||'')) ? m.mini : null; m.barrio = String(m.barrio || '').slice(0, 60);
   m.lat = +m.lat; m.lng = +m.lng;
   m.zona = m.ciudad; m.dir = m.direccion || 'Dirección por confirmar';
   m.comod = (m.comod||[]).filter(c=>COMOD[c]);
@@ -418,7 +420,16 @@ const ORBE_WA_SUMARSE = 'https://wa.me/595982702613?text=Hola%2C%20tengo%20un%20
 const orbeWaAviso = m => `https://wa.me/${ORBE_WA}?text=${encodeURIComponent(`Hola, vi en Motel Cerca el motel ${m.nombre} (${m.zona}). Les cuento si sigue abierto: `)}`;
 const orbeWaFicha = m => `https://wa.me/${ORBE_WA}?text=${encodeURIComponent(`Hola, soy de ${m.nombre} (${m.zona}) y quiero completar nuestra ficha en Motel Cerca: fotos, precios y WhatsApp.`)}`;
 const CFG = window.MC_CONFIG || {};
-const sb = (CFG.supabaseUrl && CFG.supabaseKey && window.supabase) ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {auth:{persistSession:true, storageKey:'mc-sesion'}}) : null;
+// Programas pesados: se bajan solo cuando hacen falta (la base, si está configurada; el mapa, cuando se ve)
+const cargados = {};
+const bajar = (src, integrity) => cargados[src] ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; if(integrity){ s.integrity = integrity; s.crossOrigin = ''; } s.onload = ok; s.onerror = () => { delete cargados[src]; s.remove(); mal(new Error('No se pudo bajar ' + src)); }; document.head.appendChild(s); });
+const bajarEstilo = (href, integrity) => cargados[href] ||= new Promise((ok, mal) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.integrity = integrity; l.crossOrigin = ''; l.onload = ok; l.onerror = () => { delete cargados[href]; l.remove(); mal(new Error('No se pudo bajar ' + href)); }; document.head.appendChild(l); });
+const cargarMapa = () => Promise.all([bajarEstilo('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='), bajar('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')]);
+let sb = null;
+async function iniciarBD(){
+  if(sb || !CFG.supabaseUrl || !CFG.supabaseKey) return;
+  try{ await bajar('vendor/supabase-2.45.4.js'); sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {auth:{persistSession:true, storageKey:'mc-sesion'}}); }catch(e){ console.warn('La base no cargó; uso el archivo de datos.', e); }
+}
 const urlFoto = ruta => `${CFG.supabaseUrl}/storage/v1/object/public/fotos/${ruta}`;
 async function cargarDeBD(){
   const [mo, fi, fo] = await Promise.all([
@@ -442,6 +453,7 @@ async function cargarDeBD(){
   });
 }
 async function cargarDatos(){
+  await iniciarBD();
   if(sb){
     try{
       const lista = await cargarDeBD();
@@ -473,7 +485,7 @@ function usarUbicacion(auto=false){
       YO = {lat:pos.coords.latitude, lng:pos.coords.longitude}; ubicado = true; calcularDistancias();
       const masCerca = [...MOTELES].sort((a,b)=>a.km-b.km)[0];
       zonaCercana = masCerca ? masCerca.zona : ''; lejos = !masCerca || masCerca.km > 40;
-      if(!location.hash || location.hash==='#/' ) refrescarUbicacion(); },
+      if(!location.hash || location.hash==='#/' || location.hash.startsWith('#/en/')) refrescarUbicacion(); },
     () => { if(chip) chip.innerHTML = `${ico('i-pin')}Gran Asunción · usar mi ubicación`; if(!auto) alert('No pudimos usar tu ubicación. Te mostramos los moteles de Gran Asunción.'); },
     {enableHighAccuracy:false, timeout:12000, maximumAge:600000});
 }
@@ -490,28 +502,34 @@ function toggleFav(id){ favs.has(id)?favs.delete(id):favs.add(id); guardado('fav
 /* ===== Vistas ===== */
 function tarjeta(m){
   return `<a class="card" href="#/motel/${esc(m.id)}" data-id="${esc(m.id)}">
-    <div class="foto">${m.fotos.length ? foto(m.fotos[0], m.nombre) : sinFoto(m)}
+    <div class="foto">${m.fotos.length ? foto(m.mini || m.fotos[0], m.nombre) : sinFoto(m)}
       <button class="fav ${favs.has(m.id)?'on':''}" data-fav="${m.id}" aria-label="Guardar" aria-pressed="${favs.has(m.id)}">${ico('i-corazon')}</button></div>
     <div class="info">
       <h3>${esc(m.nombre)}</h3>
       ${ubicado?`<div class="meta"><span>${m.km.toFixed(1).replace('.',',')} km · ${m.min} min</span></div>`:''}
-      <div class="meta">${esc(m.zona)}${m.verificado===false?' <span class="sv-chip">Sin verificar</span>':''}</div>
+      <div class="meta">${esc(m.zona)}${m.barrio?` · ${esc(m.barrio)}`:''}${m.verificado===false?' <span class="sv-chip">Sin verificar</span>':''}</div>
       ${m.comod.length ? `<div class="iconitos" title="${m.comod.map(c=>COMOD[c][0]).join(', ')}">${m.comod.filter(c=>c!=='wifi'&&c!=='tv').slice(0,4).map(c=>ico(COMOD[c][1])).join('')}</div>` : ''}
       <div class="precio">${m.desde ? `<small>${m.desdeTxt}</small><b>${gs(m.desde)}</b>` : `<small class="consultar">${m.wa||m.tel ? 'Consultá los precios' : 'Precios sin cargar'}</small>`}</div>
     </div></a>`;
 }
+let zonaExacta = null; // al llegar desde la página de una ciudad: solo los de esa ciudad, hasta que escriba otra cosa
 function filtrados(){
   let l = MOTELES.filter(m => [...filtros.comod].every(c=>m.comod.includes(c)) && (!filtros.maxTocado || (m.desde && m.desde<=filtros.max)));
   const q = sinTildes(($('#q')?.value||'').trim());
-  if(q) l = l.filter(m => sinTildes(m.nombre+' '+m.zona+' '+(m.dir||'')).includes(q));
+  if(zonaExacta) l = l.filter(m => m.zona===zonaExacta || m.barrio===zonaExacta);
+  else if(q) l = l.filter(m => sinTildes(m.nombre+' '+m.zona+' '+m.barrio+' '+(m.dir||'')).includes(q));
   const sinP = 1e12;
   return l.sort((a,b)=> filtros.orden==='precio' ? (a.desde||sinP)-(b.desde||sinP) : a.km-b.km);
 }
+const slugZona = c => sinTildes(c).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const zonasConPagina = () => { const v = MOTELES.filter(m=>m.verificado!==false); return [...new Set([...v.map(m=>m.zona), ...v.map(m=>m.barrio)].filter(Boolean))].sort((a,b)=>slugZona(a)<slugZona(b)?-1:1); };
+// páginas por lugar que genera paginas_google.py (misma lista)
+const LUGARES = [['cerca-de-la-terminal-de-asuncion','Terminal'],['cerca-del-mercado-4','Mercado 4'],['cerca-del-ips-central','IPS Central'],['cerca-de-multiplaza','Multiplaza']];
 const CHIPS = [['hidro','Hidromasaje','i-hidro'],['garaje','Garaje privado','i-garaje'],['pileta','Pileta','i-pileta'],['24h','24 horas','i-reloj']];
 function chipsHTML(){return CHIPS.map(([k,t,i])=>{const on=filtros.comod.has(k);return `<button class="chip ${on?'on':''}" data-chip="${k}">${ico(i)}${t}</button>`}).join('');}
 
 let mapa, capas = {}, capaYo = null, miniMapa = null;
-function vistaExplorar(){
+function vistaExplorar(zonaPedida){
   $('#vista').innerHTML = `
     <header class="top"><img class="logo-mov logo-claro" src="marca/logo-horizontal-claro.svg" alt="Motel Cerca"><img class="logo-mov logo-oscuro" src="marca/logo-horizontal-oscuro.svg" alt="Motel Cerca">
       <div class="top-der"><button class="btn-icono chico" data-tema-rapido aria-label="Cambiar tema"></button></div></header>
@@ -523,30 +541,49 @@ function vistaExplorar(){
         <div class="chips" id="chips">${chipsHTML()}</div>
         <div class="sec"><h2>${ubicado&&!lejos?'Más cerca de vos':'Moteles en Gran Asunción'}</h2><span id="cuenta"></span></div>
         ${ubicado&&lejos?`<div class="nota" style="margin-bottom:12px">${ico('i-pin')}<div>Por ahora solo tenemos moteles de Gran Asunción. Te los mostramos ordenados por distancia.</div></div>`:''}<div class="tarjetas" id="tarjetas"></div>
-        <nav class="por-ciudad" aria-label="Moteles por ciudad"><b>Moteles por ciudad</b>${[...new Set(MOTELES.filter(m=>m.verificado!==false).map(m=>m.zona))].sort().map(c=>`<a href="moteles/${sinTildes(c).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}/">${esc(c)}</a>`).join('')}</nav>
+        <nav class="por-ciudad" aria-label="Moteles por ciudad"><b>Moteles por ciudad</b>${zonasConPagina().map(c=>`<a href="moteles/${slugZona(c)}/">${esc(c)}</a>`).join('')}</nav>
+        <nav class="por-ciudad" aria-label="Moteles cerca de un lugar"><b>Moteles cerca de</b>${LUGARES.map(([s,n])=>`<a href="moteles/${s}/">${n}</a>`).join('')}</nav>
         <p class="aviso-demo">Datos públicos en verificación${DATOS_FECHA?` · actualizado ${fechaCorta(DATOS_FECHA)}`:""}. ¿Sos dueño de un motel? Escribinos para corregir tu ficha.</p>
       </div>
       <div class="mapa-wrap"><div id="mapa"></div></div>
     </section>
     <button class="ver-mapa" id="ver-mapa">${ico('i-mapa')}Ver en el mapa</button>`;
   pintarLista();
-  iniciarMapa();
-  $('#q').addEventListener('input', pintarLista);
+  if(esCompu.matches) iniciarMapa(); // en el celular el mapa se baja recién cuando lo tocan
+  zonaExacta = null; $('#q').addEventListener('input', () => { zonaExacta = null; pintarLista(); });
   $('#abrir-filtros').onclick = e => {e.preventDefault(); abrirFiltros();};
   $('#ver-mapa').onclick = () => {const ex=$('#explorar');ex.classList.toggle('con-mapa');const on=ex.classList.contains('con-mapa');
-    $('#ver-mapa').innerHTML = on?ico('i-lista')+'Ver la lista':ico('i-mapa')+'Ver en el mapa'; setTimeout(()=>{if(mapa){mapa.invalidateSize();pintarPines(filtrados());}},60);};
+    $('#ver-mapa').innerHTML = on?ico('i-lista')+'Ver la lista':ico('i-mapa')+'Ver en el mapa'; if(on && !mapa) iniciarMapa(); else setTimeout(()=>{if(mapa){mapa.invalidateSize();pintarPines(filtrados());}},60);};
+  if(zonaPedida){ const z = zonasConPagina().find(c=>slugZona(c)===zonaPedida); if(z){ $('#q').value = z; zonaExacta = z; pintarLista(); if(!esCompu.matches) $('#ver-mapa').click(); } }
+}
+// Las tarjetas entran de a tandas a medida que se baja: la portada abre más rápido
+const TANDA = 'IntersectionObserver' in window ? 24 : Infinity;
+let vigiaLista = null;
+function seguirLista(l){
+  if(vigiaLista){ vigiaLista.disconnect(); vigiaLista = null; }
+  const caja = $('#tarjetas'); let n = TANDA; if(errorCarga || l.length <= n) return;
+  vigiaLista = new IntersectionObserver(x => { if(!x.some(y=>y.isIntersecting)) return;
+    vigiaLista.disconnect(); caja.insertAdjacentHTML('beforeend', l.slice(n, n+TANDA).map(tarjeta).join('')); n += TANDA;
+    if(n < l.length) vigiaLista.observe(caja.lastElementChild); }, {rootMargin:'600px'});
+  vigiaLista.observe(caja.lastElementChild);
 }
 function pintarLista(){
   const l = filtrados();
   $('#tarjetas').innerHTML = errorCarga ? `<div class="vacio">${ico('i-mapa')}<p>No pudimos cargar los moteles.<br>Revisá tu conexión a internet.</p><button class="btn-pri" id="reintentar">Reintentar</button></div>`
-    : l.length ? l.map(tarjeta).join('') : `<div class="vacio">${ico('i-buscar')}<p>No hay moteles con esos filtros.<br>Probá sacando alguno.</p></div>`;
+    : l.length ? l.slice(0,TANDA).map(tarjeta).join('') : `<div class="vacio">${ico('i-buscar')}<p>No hay moteles con esos filtros.<br>Probá sacando alguno.</p></div>`;
   if($('#reintentar')) $('#reintentar').onclick = async () => { $('#tarjetas').innerHTML = '<div class="vacio">Cargando moteles…</div>'; await cargarDatos(); render(); aplicarTema(); };
+  seguirLista(l);
   $('#cuenta').textContent = l.length + (l.length===1?' motel':' moteles');
   $('#chips').innerHTML = chipsHTML();
   if(mapa) pintarPines(l);
 }
-function iniciarMapa(){
-  if(!window.L) return;
+const esCompu = matchMedia('(min-width:960px)');
+esCompu.addEventListener('change', () => { if(esCompu.matches && !mapa && $('#mapa')) iniciarMapa(); });
+async function iniciarMapa(){
+  const caja = $('#mapa'); if(!caja) return;
+  try{ await cargarMapa(); }catch(e){ if(caja.isConnected) caja.innerHTML = '<div class="vacio" style="padding-top:20vh">No pudimos cargar el mapa. Revisá tu conexión y probá de nuevo.</div>'; return; }
+  if(!caja.isConnected || mapa) return; // ya cambió de pantalla mientras bajaba
+  caja.innerHTML = '';
   mapa = L.map('mapa',{zoomControl:false,attributionControl:true}).setView([YO.lat,YO.lng],12);
   L.control.zoom({position:'bottomright'}).addTo(mapa);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',maxZoom:19}).addTo(mapa);
@@ -561,7 +598,7 @@ function pintarPines(l){
     mk.on('mouseover',()=>marcar(m.id,true)); mk.on('mouseout',()=>marcar(m.id,false));
     capas[m.id]=mk;
   });
-  if(l.length){ const cerca = ubicado ? l.slice(0,12) : l; mapa.fitBounds(L.latLngBounds([...(ubicado?[[YO.lat,YO.lng]]:[]), ...cerca.map(m=>[m.lat,m.lng])]).pad(0.12), {animate:false}); }
+  if(l.length){ const conYo = ubicado && !location.hash.startsWith('#/en/'); const cerca = conYo ? l.slice(0,12) : l; mapa.fitBounds(L.latLngBounds([...(conYo?[[YO.lat,YO.lng]]:[]), ...cerca.map(m=>[m.lat,m.lng])]).pad(0.12), {animate:false}); }
 }
 function marcar(id,on){document.querySelector(`.card[data-id="${id}"]`)?.classList.toggle('on',on);
   const el=capas[id]?.getElement()?.querySelector('.pin'); if(el) el.classList.toggle('sel',on);}
@@ -584,7 +621,7 @@ function vistaMotel(id){
       </div>
       <div class="ficha-grid"><div class="cuerpo">
         <h1>${esc(m.nombre)}</h1>
-        <div class="meta"><span>${esc(m.zona)}</span></div>
+        <div class="meta"><span>${esc(m.zona)}${m.barrio?` · ${esc(m.barrio)}`:''}</span></div>
         <div class="meta" style="margin-top:4px">${esc(m.dir)}${ubicado?` · ${m.km.toFixed(1).replace('.',',')} km (${m.min} min)`:''}</div>
         ${m.fotos.length && m.fotos_fuente && !m.ficha_del_dueno ? `<div class="foto-credito">Fotos: ${esc(m.fotos_fuente)} del motel</div>` : ''}
         ${m.verificado===false ? `<div class="nota sv">${ico('i-ayuda')}<div><b>Sin verificar.</b> Lo encontramos en mapas o directorios, pero no pudimos confirmar que siga abierto${m.aprox?' y la ubicación es aproximada':''}. ¿Lo conocés? <a class="enlace" href="${orbeWaAviso(m)}" target="_blank" rel="noopener">Avisanos por WhatsApp</a>.</div></div>` : ''}
@@ -627,10 +664,13 @@ function vistaMotel(id){
   pintarTurnos();
   if($('#tabs')) $('#tabs').onclick = e => {const b=e.target.closest('[data-hab]'); if(!b) return; hab=+b.dataset.hab;
     document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b)); pintarTurnos();};
-  if(window.L){ const mm = miniMapa = L.map('mini-mapa',{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,attributionControl:true}).setView([m.lat,m.lng],16);
+  const cajaMini = $('#mini-mapa');
+  cajaMini.onclick = e => { if(e.target.closest('a')) return; abrirLlegar(m); };
+  const ponerMini = async () => { try{ await cargarMapa(); }catch(e){ return; } if(!cajaMini.isConnected) return; const mm = miniMapa = L.map(cajaMini,{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,attributionControl:true}).setView([m.lat,m.lng],16);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mm); mm.attributionControl.setPrefix(false);
     L.marker([m.lat,m.lng],{icon:L.divIcon({html:`<span class="pin">${esc(m.nombre)}</span>`,iconSize:[0,0],className:''})}).addTo(mm);
-    $('#mini-mapa').onclick = e => { if(e.target.closest('a')) return; abrirLlegar(m); }; }
+  };
+  if('IntersectionObserver' in window){ const ob = new IntersectionObserver(x => { if(x.some(y=>y.isIntersecting)){ ob.disconnect(); ponerMini(); } }, {rootMargin:'300px'}); ob.observe(cajaMini); } else ponerMini();
   document.querySelectorAll('[data-llegar]').forEach(b => b.onclick = e => { e.preventDefault(); abrirLlegar(m); });
   const g=$('#galeria');
   if(g){
@@ -739,7 +779,7 @@ function abrirLlegar(m){
 /* ===== Filtros ===== */
 function abrirFiltros(){
   $('#hoja').innerHTML = `<div class="asa"></div><h2>Filtros</h2>${MOTELES.some(m=>m.desde) ? `<p class="sub" style="color:var(--texto-2);margin:0 0 16px">Precio del turno más corto (solo moteles con precios cargados)</p>
-    <input type="range" class="rango" id="f-max" min="50000" max="600000" step="10000" value="${filtros.max}">
+    <input type="range" class="rango" id="f-max" aria-label="Precio máximo por turno" min="50000" max="600000" step="10000" value="${filtros.max}">
     <div class="sec" style="margin-top:4px"><span>Hasta</span><b class="num" id="f-max-t">${gs(filtros.max)}</b></div>` : `<p class="sub" style="color:var(--texto-2);margin:0 0 6px">Todavía ningún motel cargó sus precios: cuando lo hagan vas a poder filtrar por precio.</p>`}
     <p style="font-weight:700;margin:18px 0 10px">Que tenga</p>
     <div class="chips">${Object.entries(COMOD).map(([k,[t,i]])=>`<button class="chip ${filtros.comod.has(k)?'on':''}" data-f="${k}">${ico(i)}${t}</button>`).join('')}</div>
@@ -784,10 +824,10 @@ function render(){
   else if(ruta==='mas') vistaMas();
   else if(ruta==='privacidad') vistaPrivacidad();
   else if(ruta==='ayuda') vistaAyuda();
-  else vistaExplorar();
+  else vistaExplorar(ruta==='en' ? id : '');
 }
 addEventListener('hashchange', () => { render(); aplicarTema(); });
-aplicarTema(); $('#vista').innerHTML = '<div class="vacio" style="padding-top:30vh">Cargando moteles…</div>';
+aplicarTema(); if(!$('#vista').firstElementChild) $('#vista').innerHTML = '<div class="vacio" style="padding-top:30vh">Cargando moteles…</div>';
 cargarDatos().then(() => { render(); aplicarTema(); usarUbicacion(true); });
 </script>
 </body>
