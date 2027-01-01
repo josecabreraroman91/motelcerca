@@ -491,7 +491,7 @@ const CFG = window.MC_CONFIG || {};
 const cargados = {};
 const bajar = (src, integrity) => cargados[src] ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; if(integrity){ s.integrity = integrity; s.crossOrigin = ''; } s.onload = ok; s.onerror = () => { delete cargados[src]; s.remove(); mal(new Error('No se pudo bajar ' + src)); }; document.head.appendChild(s); });
 const bajarEstilo = (href, integrity) => cargados[href] ||= new Promise((ok, mal) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.integrity = integrity; l.crossOrigin = ''; l.onload = ok; l.onerror = () => { delete cargados[href]; l.remove(); mal(new Error('No se pudo bajar ' + href)); }; document.head.appendChild(l); });
-const cargarMapa = () => Promise.all([bajarEstilo('vendor/leaflet-1.9.4.css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='), bajar('vendor/leaflet-1.9.4.js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')]);
+const cargarMapa = () => Promise.all([bajarEstilo('vendor/leaflet-1.9.4.css','sha256-M3v8pcq9A7OYFbJwD+vis7ft9VkhxZzUn4jssyghIwM='), bajar('vendor/leaflet-1.9.4.js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')]);
 let sb = null;
 async function iniciarBD(){
   if(sb || !CFG.supabaseUrl || !CFG.supabaseKey) return;
