@@ -59,7 +59,7 @@ main{min-width:0;padding-bottom:84px}
 .top .logo-oscuro{display:none}
 html.oscuro .top .logo-claro{display:none}html.oscuro .top .logo-oscuro{display:block}
 .btn-icono{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--superficie);box-shadow:var(--sombra)}
-.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
   background:var(--superficie);border-top:1px solid var(--linea);padding:8px 8px calc(env(safe-area-inset-bottom) + 8px)}
 .bottom a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--texto-2);padding:6px 0;border-radius:12px}
 .bottom a.on{color:var(--burdeos)}
@@ -127,19 +127,11 @@ html.oscuro .hola h1 em{color:#E78AA2}
 .iconitos svg{width:16px;height:16px}
 .aviso-demo{margin:18px 0 0;font-size:12px;color:var(--texto-2);text-align:center}
 
-.mapa-wrap{display:none}
-.ver-mapa{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:25;display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;background:var(--texto);color:var(--fondo);font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.explorar.con-mapa .mapa-wrap{display:block;position:fixed;inset:0 0 72px 0;z-index:22}
-.explorar.con-mapa .lista{display:none}
 #mapa{width:100%;height:100%}
 @media (min-width:960px){
   .explorar{display:grid;grid-template-columns:minmax(380px,460px) 1fr;height:calc(100vh - 66px)}
   .lista{overflow:auto;padding:4px 24px 32px}
-  .mapa-wrap{display:block;padding:0 16px 16px 0}
   #mapa{border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
-  .ver-mapa{display:none}
-  .explorar.con-mapa .lista{display:block}
-  .explorar.con-mapa .mapa-wrap{position:static}
 }
 .pin{background:var(--burdeos);color:#fff;font-family:var(--t);font-weight:700;font-size:13px;padding:5px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25);border:2px solid #fff;transform:translate(-50%,-50%);display:inline-block}
 .pin.lleno{background:#8d8387}
@@ -211,6 +203,78 @@ html.oscuro .acciones.tres .acc svg{color:#E78AA2}html.oscuro .acciones.tres .ac
 .datos > div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--linea);font-size:14.5px;font-weight:600;line-height:1.35}
 .datos > div:last-child{border-bottom:0}
 .datos svg{color:var(--burdeos);margin-top:2px}
+#mapa,.mini-mapa{background:#EDE6E1}
+html.oscuro #mapa,html.oscuro .mini-mapa{background:#1B1518}
+.mini-mapa{position:relative}
+.maplibregl-map{font-family:var(--t)}
+.mm-raiz{width:0;height:0;z-index:1}
+.mm-raiz.con-precio{z-index:2}
+.mm-raiz.chico{z-index:1}
+.mm-raiz.chico:not(.abierto) .pin:not(.sel){width:16px;height:16px;padding:0;font-size:0}
+.mm-raiz.chico:not(.abierto) .pin:not(.sel)::after{inset:-10px}
+.mm-raiz:not(.abierto) .pin.sv:not(.sel){background:#FBF8F6;border:2px dashed #8D737C}
+.mm-raiz.mm-yo{z-index:3;pointer-events:none}
+.mm-yo .yo{transform:translate(-50%,-50%)}
+.mm-raiz.arriba{z-index:4}
+.mm-raiz.abierto{z-index:5}
+.mm-raiz .pin{position:absolute;left:0;top:0;cursor:pointer;line-height:1.35;transition:transform .15s,background-color .15s}
+.mm-raiz button.pin::after{content:"";position:absolute;inset:-7px -3px;border-radius:999px}
+.mm-raiz button.pin.punto::after{inset:-11px}
+.mm-raiz.abierto .pin{background:#2B2528}
+.mm-raiz .pin:focus-visible{outline:3px solid #2F6FED;outline-offset:2px}
+html.oscuro .mm-raiz .pin{background:#A63D58;border-color:#F3ECEE}
+html.oscuro .mm-raiz:not(.abierto) .pin.sv:not(.sel){background:#2A2125;border-color:#B5969F}
+html.oscuro .mm-raiz .pin.sel,html.oscuro .mm-raiz.abierto .pin{background:#F3ECEE;color:#2B2528;border-color:#A63D58}
+.mm-globo{z-index:6}
+.maplibregl-popup.mm-globo .maplibregl-popup-content{padding:0;border-radius:18px;overflow:hidden;background:var(--superficie);color:var(--texto);box-shadow:0 12px 34px rgba(0,0,0,.28);font-family:var(--b)}
+.maplibregl-popup.mm-globo .maplibregl-popup-tip{border-top-color:var(--superficie)}
+.maplibregl-popup.mm-globo .maplibregl-popup-close-button{width:36px;height:36px;right:6px;top:6px;border-radius:50%;background:rgba(23,18,20,.62);color:#fff;font-size:20px;line-height:1;padding:0}
+html.oscuro .maplibregl-popup.mm-globo .maplibregl-popup-content{background:#33272C;box-shadow:0 0 0 1px #57464C,0 12px 34px rgba(0,0,0,.5)}
+html.oscuro .maplibregl-popup.mm-globo .maplibregl-popup-tip{border-top-color:#33272C}
+.maplibregl-popup.mm-globo .globo.sinf~.maplibregl-popup-close-button{background:transparent;color:var(--texto-2)}
+.globo{display:block;width:236px}
+.globo-foto{display:block;height:132px;background:radial-gradient(120% 90% at 30% 20%,#9b3a52,#5a1d2d 70%)}
+.globo-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.globo-txt{display:flex;flex-direction:column;gap:3px;padding:11px 14px 13px}
+.globo-txt b{font-family:var(--t);font-size:16px;line-height:1.2}
+.globo-txt small{font-size:12.5px;color:var(--texto-2)}
+.globo-pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:13px}
+.globo-pie strong{font-family:var(--t);font-size:15px}
+.globo-pie i{font-style:normal;font-weight:700;color:var(--burdeos);white-space:nowrap}
+html.oscuro .globo-pie i{color:#F0A9BB}
+.globo.sinf{display:flex;width:272px;align-items:flex-start}
+.globo.sinf .globo-foto{flex:none;width:52px;height:52px;border-radius:14px;margin:14px 0 14px 14px;display:grid;place-items:center}
+.globo.sinf .globo-foto img{width:28px;height:28px;object-fit:contain;opacity:.75}
+.globo.sinf .globo-txt{flex:1;min-width:0}
+.globo.sinf .globo-txt b{padding-right:30px}
+.mm-atrib{position:absolute;left:0;bottom:0;z-index:3;padding:2px 8px;border-top-right-radius:8px;font:11px/1.5 var(--b);background:rgba(255,255,255,.82);color:#4b4347}
+.mm-atrib a{text-decoration:none;color:inherit}
+.mm-atrib a:hover{text-decoration:underline}
+html.oscuro .mm-atrib{background:rgba(23,18,20,.78);color:#CFC4C8}
+html.oscuro .maplibregl-ctrl-group{background:var(--superficie)}
+html.oscuro .maplibregl-ctrl-group button+button{border-top-color:var(--linea)}
+html.oscuro .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
+/* ---------- mapa en su propia sección ---------- */
+.sec{align-items:center;gap:12px}
+.ver-en-mapa{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;background:var(--burdeos);color:#fff;font-weight:600;font-size:13.5px}
+.ver-en-mapa svg{width:17px;height:17px}
+.tarjetas .vacio{grid-column:1/-1}
+.vista-mapa{position:fixed;inset:0 0 calc(env(safe-area-inset-bottom) + 72px) 0;z-index:22}
+.mapa-arriba{position:absolute;z-index:1001;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 16px 0;pointer-events:none}
+.mapa-arriba>*{pointer-events:auto}
+.mapa-arriba .buscador{margin:0 0 8px}
+.mapa-arriba .chips{padding-bottom:6px}
+.mapa-arriba .chip{box-shadow:0 2px 8px rgba(43,37,40,.12)}
+.mapa-cuenta{display:inline-block;padding:4px 11px;border-radius:999px;background:#2B2528;color:#fff;font-size:12.5px;font-weight:600}
+@media (min-width:960px){
+  .explorar{display:block;height:auto}
+  .lista{overflow:visible;max-width:1240px;margin:0 auto;padding:4px 32px 40px}
+  .lista .buscador{max-width:620px}
+  .tarjetas{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+  .vista-mapa{position:relative;inset:auto;height:100vh;padding:16px}
+  .mapa-arriba{top:16px;left:16px;right:auto;width:580px}
+  .mapa-arriba .buscador{max-width:440px}
+}
 html.oscuro .datos svg{color:#E78AA2}
 .datos small{display:block;font-weight:500;font-size:12px;color:var(--texto-2);margin-bottom:2px}
 .mini-mapa{height:170px;border-radius:var(--radio);overflow:hidden;margin-top:12px;cursor:pointer;box-shadow:var(--sombra)}
@@ -350,6 +414,7 @@ if(osc)document.documentElement.classList.add('oscuro');})();
   <aside class="side">
     <div class="marca"><img src="marca/logo-horizontal-oscuro.svg" alt="Motel Cerca"></div>
     <a href="#/" data-nav="explorar"><svg class="i"><use href="#i-pin"/></svg>Explorar</a>
+    <a href="#/mapa" data-nav="mapa"><svg class="i"><use href="#i-mapa"/></svg>Mapa</a>
     <a href="#/favoritos" data-nav="favoritos"><svg class="i"><use href="#i-corazon"/></svg>Favoritos</a>
     <a href="#/mas" data-nav="mas"><svg class="i"><use href="#i-menu"/></svg>Más</a>
     <a class="duenos" href="https://wa.me/595982702613?text=Hola%2C%20tengo%20un%20motel%20y%20quiero%20sumarlo%20a%20Motel%20Cerca%20%28fotos%2C%20precios%20y%20WhatsApp%29.%20El%20motel%20se%20llama%3A%20" target="_blank" rel="noopener"><b>¿Tenés un motel?</b>Mostrá tus habitaciones y precios a la gente que está buscando cerca.</a>
@@ -361,6 +426,7 @@ if(osc)document.documentElement.classList.add('oscuro');})();
 
   <nav class="bottom">
     <a href="#/" data-nav="explorar"><svg class="i"><use href="#i-pin"/></svg>Explorar</a>
+    <a href="#/mapa" data-nav="mapa"><svg class="i"><use href="#i-mapa"/></svg>Mapa</a>
     <a href="#/favoritos" data-nav="favoritos"><svg class="i"><use href="#i-corazon"/></svg>Favoritos</a>
     <a href="#/mas" data-nav="mas"><svg class="i"><use href="#i-menu"/></svg>Más</a>
   </nav>
@@ -370,6 +436,7 @@ if(osc)document.documentElement.classList.add('oscuro');})();
 <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-label="Opciones" inert></div>
 
 <script src="config.js"></script>
+<script src="mapa-marca.js"></script>
 <script>
 /* ===== Datos reales: se cargan de datos/moteles-app.json ===== */
 const MC_FIRMA = 'MC-B99959955768', MC_AUTOR = 'MOTEL CERCA · © 2026 José Cabrera (orbepy)';
@@ -424,7 +491,7 @@ const CFG = window.MC_CONFIG || {};
 const cargados = {};
 const bajar = (src, integrity) => cargados[src] ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; if(integrity){ s.integrity = integrity; s.crossOrigin = ''; } s.onload = ok; s.onerror = () => { delete cargados[src]; s.remove(); mal(new Error('No se pudo bajar ' + src)); }; document.head.appendChild(s); });
 const bajarEstilo = (href, integrity) => cargados[href] ||= new Promise((ok, mal) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.integrity = integrity; l.crossOrigin = ''; l.onload = ok; l.onerror = () => { delete cargados[href]; l.remove(); mal(new Error('No se pudo bajar ' + href)); }; document.head.appendChild(l); });
-const cargarMapa = () => Promise.all([bajarEstilo('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='), bajar('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')]);
+const cargarMapa = () => Promise.all([bajarEstilo('vendor/leaflet-1.9.4.css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='), bajar('vendor/leaflet-1.9.4.js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')]);
 let sb = null;
 async function iniciarBD(){
   if(sb || !CFG.supabaseUrl || !CFG.supabaseKey) return;
@@ -470,11 +537,13 @@ async function cargarDatos(){
 }
 let zonaCercana = '', lejos = false;
 function refrescarUbicacion(){
+  if($('#vista-mapa')){ if(mapa && mapa.nuevo) mapa.yo(YO); else if(mapa && window.L){ if(capaYo) capaYo.remove(); capaYo = L.marker([YO.lat,YO.lng],{icon:L.divIcon({html:'<div class="yo"></div>',iconSize:[18,18],className:''})}).addTo(mapa); } if(!mapaTocado) pintarLista(); return; } // si ya está mirando una zona, no se la movemos
   const chip = $('#ubic'); if(!chip || !$('#tarjetas')){ render(); aplicarTema(); return; }
   chip.innerHTML = `${ico('i-pin')}${lejos?'Estás lejos de Gran Asunción':`Cerca de vos${zonaCercana?' · '+esc(zonaCercana):''}`}`;
   const h = $('.sec h2'); if(h) h.textContent = !lejos ? 'Más cerca de vos' : 'Moteles en Gran Asunción';
   if(lejos && !$('.lista .nota')) $('#tarjetas').insertAdjacentHTML('beforebegin', `<div class="nota" style="margin-bottom:12px">${ico('i-pin')}<div>Por ahora solo tenemos moteles de Gran Asunción. Te los mostramos ordenados por distancia.</div></div>`);
-  if(mapa && window.L){ if(capaYo) capaYo.remove(); capaYo = L.marker([YO.lat,YO.lng],{icon:L.divIcon({html:'<div class="yo"></div>',iconSize:[18,18],className:''})}).addTo(mapa); }
+  if(mapa && mapa.nuevo) mapa.yo(YO);
+  else if(mapa && window.L){ if(capaYo) capaYo.remove(); capaYo = L.marker([YO.lat,YO.lng],{icon:L.divIcon({html:'<div class="yo"></div>',iconSize:[18,18],className:''})}).addTo(mapa); }
   pintarLista();
 }
 
@@ -485,7 +554,7 @@ function usarUbicacion(auto=false){
       YO = {lat:pos.coords.latitude, lng:pos.coords.longitude}; ubicado = true; calcularDistancias();
       const masCerca = [...MOTELES].sort((a,b)=>a.km-b.km)[0];
       zonaCercana = masCerca ? masCerca.zona : ''; lejos = !masCerca || masCerca.km > 40;
-      if(!location.hash || location.hash==='#/' || location.hash.startsWith('#/en/')) refrescarUbicacion(); },
+      if(!location.hash || /^#\/(mapa|en\/.*)?$/.test(location.hash)) refrescarUbicacion(); },
     () => { if(chip) chip.innerHTML = `${ico('i-pin')}Gran Asunción · usar mi ubicación`; if(!auto) alert('No pudimos usar tu ubicación. Te mostramos los moteles de Gran Asunción.'); },
     {enableHighAccuracy:false, timeout:12000, maximumAge:600000});
 }
@@ -529,32 +598,38 @@ const CHIPS = [['hidro','Hidromasaje','i-hidro'],['garaje','Garaje privado','i-g
 function chipsHTML(){return CHIPS.map(([k,t,i])=>{const on=filtros.comod.has(k);return `<button class="chip ${on?'on':''}" data-chip="${k}">${ico(i)}${t}</button>`}).join('');}
 
 let mapa, capas = {}, capaYo = null, miniMapa = null;
-function vistaExplorar(zonaPedida){
+let busqueda = '', volverA = '#/', camara = null, mapaTocado = false; // lo que se buscó vale para la lista y para el mapa; "volver" regresa a donde estaba
+const buscadorHTML = () => `<label class="buscador">${ico('i-buscar')}<input id="q" value="${esc(busqueda)}" placeholder="Buscá por nombre o ciudad" aria-label="Buscar motel por nombre o ciudad" autocomplete="off">
+          <button class="btn-filtro" id="abrir-filtros">${ico('i-filtro')}Filtros</button></label>`;
+function escucharBuscador(){
+  $('#q').addEventListener('input', () => { busqueda = $('#q').value.trim(); zonaExacta = null; if(location.hash.startsWith('#/en/')){ history.replaceState(null, '', '#/mapa'); volverA = '#/mapa'; } pintarLista(); });
+  $('#abrir-filtros').onclick = e => { e.preventDefault(); abrirFiltros(); };
+}
+function vistaMapa(zonaPedida){
+  if(zonaPedida){ const z = zonasConPagina().find(c=>slugZona(c)===zonaPedida); if(z){ busqueda = z; zonaExacta = z; } }
+  $('#vista').innerHTML = `<section class="vista-mapa" id="vista-mapa" aria-label="Mapa de moteles"><div id="mapa"></div>
+    <div class="mapa-arriba">${buscadorHTML()}<div class="chips" id="chips">${chipsHTML()}</div><span class="mapa-cuenta" id="cuenta" role="status"></span></div></section>`;
+  mapaTocado = !!camara; ['pointerdown','wheel','keydown'].forEach(ev => $('#mapa').addEventListener(ev, () => { mapaTocado = true; }, {passive:true, capture:true}));
+  escucharBuscador(); pintarLista(); iniciarMapa();
+}
+function vistaExplorar(){
   $('#vista').innerHTML = `
     <header class="top"><img class="logo-mov logo-claro" src="marca/logo-horizontal-claro.svg" alt="Motel Cerca"><img class="logo-mov logo-oscuro" src="marca/logo-horizontal-oscuro.svg" alt="Motel Cerca">
       <div class="top-der"><button class="btn-icono chico" data-tema-rapido aria-label="Cambiar tema"></button></div></header>
     <section class="explorar" id="explorar">
       <div class="lista">
         <div class="hola entra"><button class="ubic" id="ubic" data-ubicar>${ico('i-pin')}${ubicado?(lejos?'Estás lejos de Gran Asunción':`Cerca de vos${zonaCercana?' · '+esc(zonaCercana):''}`):'Gran Asunción · usar mi ubicación'}</button><h1>Moteles <em>cerca</em><br>de vos</h1><p>Encontrá el más cercano, mirá sus datos y escribile directo.</p></div>
-        <label class="buscador">${ico('i-buscar')}<input id="q" placeholder="Buscá por nombre o ciudad" aria-label="Buscar motel por nombre o ciudad" autocomplete="off">
-          <button class="btn-filtro" id="abrir-filtros">${ico('i-filtro')}Filtros</button></label>
+        ${buscadorHTML()}
         <div class="chips" id="chips">${chipsHTML()}</div>
-        <div class="sec"><h2>${ubicado&&!lejos?'Más cerca de vos':'Moteles en Gran Asunción'}</h2><span id="cuenta"></span></div>
+        <div class="sec"><div><h2>${ubicado&&!lejos?'Más cerca de vos':'Moteles en Gran Asunción'}</h2><span id="cuenta"></span></div><a class="ver-en-mapa" href="#/mapa">${ico('i-mapa')}Ver en mapa</a></div>
         ${ubicado&&lejos?`<div class="nota" style="margin-bottom:12px">${ico('i-pin')}<div>Por ahora solo tenemos moteles de Gran Asunción. Te los mostramos ordenados por distancia.</div></div>`:''}<div class="tarjetas" id="tarjetas"></div>
         <nav class="por-ciudad" aria-label="Moteles por ciudad"><b>Moteles por ciudad</b>${zonasConPagina().map(c=>`<a href="moteles/${slugZona(c)}/">${esc(c)}</a>`).join('')}</nav>
         <nav class="por-ciudad" aria-label="Moteles cerca de un lugar"><b>Moteles cerca de</b>${LUGARES.map(([s,n])=>`<a href="moteles/${s}/">${n}</a>`).join('')}</nav>
         <p class="aviso-demo">Datos públicos en verificación${DATOS_FECHA?` · actualizado ${fechaCorta(DATOS_FECHA)}`:""}. ¿Sos dueño de un motel? Escribinos para corregir tu ficha.</p>
       </div>
-      <div class="mapa-wrap"><div id="mapa"></div></div>
-    </section>
-    <button class="ver-mapa" id="ver-mapa">${ico('i-mapa')}Ver en el mapa</button>`;
+    </section>`;
   pintarLista();
-  if(esCompu.matches) iniciarMapa(); // en el celular el mapa se baja recién cuando lo tocan
-  zonaExacta = null; $('#q').addEventListener('input', () => { zonaExacta = null; pintarLista(); });
-  $('#abrir-filtros').onclick = e => {e.preventDefault(); abrirFiltros();};
-  $('#ver-mapa').onclick = () => {const ex=$('#explorar');ex.classList.toggle('con-mapa');const on=ex.classList.contains('con-mapa');
-    $('#ver-mapa').innerHTML = on?ico('i-lista')+'Ver la lista':ico('i-mapa')+'Ver en el mapa'; if(on && !mapa) iniciarMapa(); else setTimeout(()=>{if(mapa){mapa.invalidateSize();pintarPines(filtrados());}},60);};
-  if(zonaPedida){ const z = zonasConPagina().find(c=>slugZona(c)===zonaPedida); if(z){ $('#q').value = z; zonaExacta = z; pintarLista(); if(!esCompu.matches) $('#ver-mapa').click(); } }
+  escucharBuscador();
 }
 // Las tarjetas entran de a tandas a medida que se baja: la portada abre más rápido
 const TANDA = 'IntersectionObserver' in window ? 24 : Infinity;
@@ -569,6 +644,7 @@ function seguirLista(l){
 }
 function pintarLista(){
   const l = filtrados();
+  if($('#vista-mapa')){ $('#cuenta').textContent = errorCarga ? 'No pudimos cargar los moteles' : l.length ? l.length + (l.length===1?' motel':' moteles') : 'No hay moteles con esos filtros'; $('#chips').innerHTML = chipsHTML(); if(mapa) pintarPines(l); return; }
   $('#tarjetas').innerHTML = errorCarga ? `<div class="vacio">${ico('i-mapa')}<p>No pudimos cargar los moteles.<br>Revisá tu conexión a internet.</p><button class="btn-pri" id="reintentar">Reintentar</button></div>`
     : l.length ? l.slice(0,TANDA).map(tarjeta).join('') : `<div class="vacio">${ico('i-buscar')}<p>No hay moteles con esos filtros.<br>Probá sacando alguno.</p></div>`;
   if($('#reintentar')) $('#reintentar').onclick = async () => { $('#tarjetas').innerHTML = '<div class="vacio">Cargando moteles…</div>'; await cargarDatos(); render(); aplicarTema(); };
@@ -579,7 +655,29 @@ function pintarLista(){
 }
 const esCompu = matchMedia('(min-width:960px)');
 esCompu.addEventListener('change', () => { if(esCompu.matches && !mapa && $('#mapa')) iniciarMapa(); });
+// Mapa con los colores de la marca (mapa-marca.js). Si falla, va el de siempre (iniciarMapaActual).
+const usarNuevo = () => !!window.MCMapa?.disponible;
+const pinHTML = m => m.desde ? `<button type="button" class="pin" aria-label="${esc(m.nombre)}, desde ${gs(m.desde)}">${mil(m.desde)}</button>` : `<button type="button" class="pin punto${m.verificado===false?' sv':''}" title="${esc(m.nombre)}${m.verificado===false?' (sin verificar)':''}" aria-label="${esc(m.nombre)}"></button>`;
+function globoHTML(m){
+  const f = m.mini || m.fotos[0];
+  return `<a class="globo${f?'':' sinf'}" href="#/motel/${esc(m.id)}"><span class="globo-foto">${f ? `<img src="${esc(f)}" alt="${esc(m.nombre)}" onerror="this.remove()">` : '<img src="marca/monograma-blanco.svg" alt="">'}</span>
+    <span class="globo-txt"><b>${esc(m.nombre)}</b><small>${esc(m.zona)}${ubicado?` · ${m.km.toFixed(1).replace('.',',')} km`:''}${f?'':' · sin fotos todavía'}</small>${m.verificado===false?'<span><span class="sv-chip">Sin verificar</span></span>':''}
+    <span class="globo-pie">${m.desde?`<span>${m.desdeTxt} <strong>${gs(m.desde)}</strong></span>`:`<span>${m.wa||m.tel?'Consultá los precios':'Precios sin cargar'}</span>`}<i>Ver ficha</i></span></span></a>`;
+}
 async function iniciarMapa(){
+  const caja = $('#mapa'); if(!caja) return;
+  if(!usarNuevo()) return iniciarMapaActual();
+  try{
+    await MCMapa.cargar(bajar, bajarEstilo);
+    if(!caja.isConnected || mapa) return;
+    if(!usarNuevo()) return iniciarMapaActual();
+    caja.innerHTML = '';
+    mapa = MCMapa.grande(caja, {centro:YO, pin:pinHTML, tarjeta:globoHTML, arriba:() => { const b=$('.mapa-arriba'); return b ? b.offsetHeight + 12 : 0; }, alMarcar:marcar, alFallar:(_, vista) => { MCMapa.disponible = false; if(!caja.isConnected) return; if(mapaTocado || vista.dibujado) camara = vista; mapa = null; caja.innerHTML = ''; iniciarMapaActual(); }});
+    if(ubicado) mapa.yo(YO);
+    pintarPines(filtrados()); if(camara){ mapa.map.jumpTo({center:[camara.lng,camara.lat], zoom:camara.z}); camara = null; }
+  }catch(e){ console.info('Mapa nuevo no disponible (' + e.message + '): va el mapa de siempre.'); MCMapa.disponible = false; MCMapa.motivo = e.message; try{ mapa?.remove(); }catch(x){} mapa = null; if(caja.isConnected){ caja.innerHTML = ''; iniciarMapaActual(); } }
+}
+async function iniciarMapaActual(){
   const caja = $('#mapa'); if(!caja) return;
   try{ await cargarMapa(); }catch(e){ if(caja.isConnected) caja.innerHTML = '<div class="vacio" style="padding-top:20vh">No pudimos cargar el mapa. Revisá tu conexión y probá de nuevo.</div>'; return; }
   if(!caja.isConnected || mapa) return; // ya cambió de pantalla mientras bajaba
@@ -589,8 +687,12 @@ async function iniciarMapa(){
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',maxZoom:19}).addTo(mapa);
   capaYo = ubicado ? L.marker([YO.lat,YO.lng],{icon:L.divIcon({html:'<div class="yo"></div>',iconSize:[18,18],className:''})}).addTo(mapa) : null;
   pintarPines(filtrados());
+  if(camara){ mapa.setView([camara.lat,camara.lng], Math.round(camara.z+1), {animate:false}); camara = null; }
 }
+// con ubicación y sin búsqueda: vos y los 12 más cercanos; si no, todos los de la lista
+const encuadre = l => { const conYo = l.length && ubicado && !lejos && !zonaExacta && !busqueda; return conYo ? [YO, ...l.slice(0,12)] : l; };
 function pintarPines(l){
+  if(mapa.nuevo){ mapa.pintar(l, encuadre(l)); return; }
   Object.values(capas).forEach(c=>c.remove()); capas={};
   l.forEach(m=>{
     const mk = L.marker([m.lat,m.lng],{icon:L.divIcon({html: m.desde ? `<span class="pin">${mil(m.desde)}</span>` : `<span class="pin punto${m.verificado===false?' sv':''}" title="${esc(m.nombre)}${m.verificado===false?' (sin verificar)':''}"></span>`,iconSize:[0,0],className:''})}).addTo(mapa);
@@ -598,9 +700,10 @@ function pintarPines(l){
     mk.on('mouseover',()=>marcar(m.id,true)); mk.on('mouseout',()=>marcar(m.id,false));
     capas[m.id]=mk;
   });
-  if(l.length){ const conYo = ubicado && !location.hash.startsWith('#/en/'); const cerca = conYo ? l.slice(0,12) : l; mapa.fitBounds(L.latLngBounds([...(conYo?[[YO.lat,YO.lng]]:[]), ...cerca.map(m=>[m.lat,m.lng])]).pad(0.12), {animate:false}); }
+  if(l.length) mapa.fitBounds(L.latLngBounds(encuadre(l).map(p=>[p.lat,p.lng])), {paddingTopLeft:[40, 52 + ($('.mapa-arriba')?.offsetHeight || 0)], paddingBottomRight:[40,50], maxZoom:16, animate:false});
 }
 function marcar(id,on){document.querySelector(`.card[data-id="${id}"]`)?.classList.toggle('on',on);
+  if(mapa?.nuevo) return mapa.marcar(id,on);
   const el=capas[id]?.getElement()?.querySelector('.pin'); if(el) el.classList.toggle('sel',on);}
 
 function vistaMotel(id){
@@ -612,7 +715,7 @@ function vistaMotel(id){
   $('#vista').innerHTML = `
     <article class="ficha entra">
       <div class="galeria-wrap">
-        <a class="btn-icono volver" href="#/" aria-label="Volver">${ico('i-volver')}</a>
+        <a class="btn-icono volver" href="${esc(volverA)}" aria-label="Volver">${ico('i-volver')}</a>
         <button class="btn-icono fav-g ${favs.has(m.id)?'on':''}" data-fav="${m.id}" aria-label="Guardar" aria-pressed="${favs.has(m.id)}">${ico('i-corazon')}</button>
         ${m.fotos.length ? `<div class="galeria" id="galeria">${m.fotos.map(f=>`<img src="${esc(f)}" alt="${esc(m.nombre)}" loading="lazy" onerror="this.classList.add('rota')">`).join('')}</div>
         ${m.fotos.length>1 ? `<button class="gal-flecha izq" data-gal="-1" aria-label="Foto anterior">${ico('i-volver')}</button><button class="gal-flecha der" data-gal="1" aria-label="Foto siguiente">${ico('i-volver')}</button>
@@ -666,8 +769,16 @@ function vistaMotel(id){
     document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b)); pintarTurnos();};
   const cajaMini = $('#mini-mapa');
   cajaMini.onclick = e => { if(e.target.closest('a')) return; abrirLlegar(m); };
-  const ponerMini = async () => { try{ await cargarMapa(); }catch(e){ return; } if(!cajaMini.isConnected) return; const mm = miniMapa = L.map(cajaMini,{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,attributionControl:true}).setView([m.lat,m.lng],16);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mm); mm.attributionControl.setPrefix(false);
+  const ponerMini = async () => {
+    if(usarNuevo()) try{
+      await MCMapa.cargar(bajar, bajarEstilo); if(!cajaMini.isConnected) return;
+      miniMapa = MCMapa.mini(cajaMini, m, `<span class="pin">${esc(m.nombre)}</span>`, () => { MCMapa.disponible = false; miniMapa = null; if(cajaMini.isConnected) ponerMiniActual(); });
+      return;
+    }catch(e){ MCMapa.disponible = false; MCMapa.motivo = e.message; console.info('Mapa nuevo no disponible (' + e.message + '): va el mapa de siempre.'); cajaMini.innerHTML = ''; }
+    return ponerMiniActual();
+  };
+  const ponerMiniActual = async () => { try{ await cargarMapa(); }catch(e){ if(cajaMini.isConnected) cajaMini.innerHTML = '<div class="vacio" style="padding-top:60px">No pudimos cargar el mapa. Tocá para ver cómo llegar.</div>'; return; } if(!cajaMini.isConnected) return; const mm = miniMapa = L.map(cajaMini,{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,attributionControl:true}).setView([m.lat,m.lng],16);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).on('tileload', () => { mm.cargo = true; }).on('load', () => { if(!mm.cargo && miniMapa===mm){ mm.remove(); miniMapa = null; cajaMini.innerHTML = '<div class="vacio" style="padding-top:60px">No pudimos cargar el mapa. Tocá para ver cómo llegar.</div>'; } }).addTo(mm); mm.attributionControl.setPrefix(false);
     L.marker([m.lat,m.lng],{icon:L.divIcon({html:`<span class="pin">${esc(m.nombre)}</span>`,iconSize:[0,0],className:''})}).addTo(mm);
   };
   if('IntersectionObserver' in window){ const ob = new IntersectionObserver(x => { if(x.some(y=>y.isIntersecting)){ ob.disconnect(); ponerMini(); } }, {rootMargin:'300px'}); ob.observe(cajaMini); } else ponerMini();
@@ -694,12 +805,12 @@ function vistaPrivacidad(){
     <p>Solo en este celular: tus favoritos y el modo claro u oscuro.</p>
     <p>Lo podés borrar cuando quieras desde <b>Más → Borrar todos mis datos</b>. No guardamos nada tuyo en un servidor.</p>
     <h2>Tu ubicación</h2>
-    <p>Si nos das permiso, la usamos en el momento para ordenar los moteles por cercanía. <b>No la guardamos ni la mandamos a ningún lado.</b> El mapa se dibuja con OpenStreetMap: para mostrarte la zona, sus servidores reciben qué parte del mapa estás viendo, como cualquier mapa en internet.</p>
+    <p>Si nos das permiso, la usamos en el momento para ordenar los moteles por cercanía. <b>No la guardamos ni la mandamos a ningún lado.</b> El mapa se dibuja con OpenFreeMap y datos de OpenStreetMap (si OpenFreeMap no anda, directo con OpenStreetMap): para mostrarte la zona, sus servidores reciben qué parte del mapa estás viendo y tu dirección de internet, como cualquier mapa en internet.</p>
     <h2>Cuando salís de la app</h2>
     <p>Si tocás <b>Llamar</b>, <b>WhatsApp</b>, <b>Google Maps</b>, <b>Waze</b>, <b>Uber</b> o <b>Bolt</b>, se abre esa app y vale su propia política de privacidad. A Uber y Bolt les pasamos la dirección del destino, no el nombre del motel. Si escribís por WhatsApp, el motel va a ver tu número, como con cualquier mensaje.</p>
     <h2>De dónde salen los datos de los moteles</h2>
     <p>De fuentes públicas (OpenStreetMap y lo que cada motel publica) y de lo que nos pasan los propios moteles. Si sos dueño y algo está mal, escribinos y lo corregimos o lo sacamos.</p>
-    <p class="aviso-precios">Motel Cerca es un sistema de orbepy · Última actualización: 14/11/2026.</p>
+    <p class="aviso-precios">Motel Cerca es un sistema de orbepy · Última actualización: 01/01/2027.</p>
   </section>`;
 }
 function vistaAyuda(){
@@ -798,7 +909,7 @@ function abrirFiltros(){
 let focoAntes = null;
 new MutationObserver(() => { const h = $('#hoja'); if(h.classList.contains('abierta') && !h.contains(document.activeElement)){ focoAntes = document.activeElement; setTimeout(()=>h.querySelector('button, a, input, textarea')?.focus({preventScroll:true}), 60); } }).observe(document.getElementById('hoja'), {attributes:true, attributeFilter:['class']});
 function cerrarFiltros(){
-  if(focoAntes && document.contains(focoAntes)) setTimeout(()=>focoAntes.focus({preventScroll:true}), 0); $('#hoja').classList.remove('abierta'); $('#hoja').inert=true; $('#velo').classList.remove('abierta'); if($('#tarjetas')) pintarLista(); }
+  if(focoAntes && document.contains(focoAntes)) setTimeout(()=>focoAntes.focus({preventScroll:true}), 0); $('#hoja').classList.remove('abierta'); $('#hoja').inert=true; $('#velo').classList.remove('abierta'); if($('#tarjetas') || $('#vista-mapa')) pintarLista(); }
 $('#velo').onclick = cerrarFiltros;
 
 /* ===== Eventos globales y rutas ===== */
@@ -815,7 +926,9 @@ let limpiarVista = null;
 function render(){
   if(limpiarVista){ try{ limpiarVista(); }catch(e){} limpiarVista = null; }
   const [, ruta, id] = (location.hash.replace(/^#/,'') || '/').split('/');
-  const nav = {'':'explorar', motel:'explorar', favoritos:'favoritos', mas:'mas', privacidad:'mas', ayuda:'mas'}[ruta||''] || 'explorar';
+  if(ruta==='motel'){ if(mapa){ const k = (mapa.nuevo ? mapa.map : mapa).getCenter(); camara = {lat:k.lat, lng:k.lng, z:mapa.nuevo ? mapa.map.getZoom() : mapa.getZoom()-1}; } } // al volver de una ficha, el mapa queda donde estaba
+  else { if(ruta!=='mapa' && ruta!=='en') camara = null; volverA = location.hash || '#/'; }
+  const nav = {'':'explorar', mapa:'mapa', en:'mapa', motel:/^#\/(mapa|en)/.test(volverA)?'mapa':'explorar', favoritos:'favoritos', mas:'mas', privacidad:'mas', ayuda:'mas'}[ruta||''] || 'explorar';
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on', a.dataset.nav===nav));
   document.querySelector('.bottom').style.display = ruta==='motel' ? 'none' : '';
   $('#hoja').classList.remove('abierta'); $('#hoja').inert=true; $('#velo').classList.remove('abierta'); try{ mapa && (mapa.stop(), mapa.remove()); }catch(e){} try{ miniMapa && miniMapa.remove(); }catch(e){} mapa = null; miniMapa = null; capaYo = null; window.scrollTo(0,0); document.querySelector('main').scrollTop = 0;
@@ -824,7 +937,8 @@ function render(){
   else if(ruta==='mas') vistaMas();
   else if(ruta==='privacidad') vistaPrivacidad();
   else if(ruta==='ayuda') vistaAyuda();
-  else vistaExplorar(ruta==='en' ? id : '');
+  else if(ruta==='mapa' || ruta==='en') vistaMapa(ruta==='en' ? id : '');
+  else vistaExplorar();
 }
 addEventListener('hashchange', () => { render(); aplicarTema(); });
 aplicarTema(); if(!$('#vista').firstElementChild) $('#vista').innerHTML = '<div class="vacio" style="padding-top:30vh">Cargando moteles…</div>';
