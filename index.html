@@ -278,6 +278,9 @@ html.oscuro .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
 html.oscuro .datos svg{color:#E78AA2}
 .datos small{display:block;font-weight:500;font-size:12px;color:var(--texto-2);margin-bottom:2px}
 .mini-mapa{height:170px;border-radius:var(--radio);overflow:hidden;margin-top:12px;cursor:pointer;box-shadow:var(--sombra)}
+.dueno-ficha{margin-top:14px;padding-top:14px;border-top:1px solid var(--linea)}
+.dueno-ficha .btn-sec{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--linea);border-radius:12px;color:var(--texto);font-weight:600;font-size:14px;text-align:center}
+.dueno-ficha p{font-size:12.5px;line-height:1.45;color:var(--texto-2);margin:0 2px 10px}
 .aviso-precios{font-size:12px;color:var(--texto-2);margin:12px 2px 0}
 .barra-contacto .btn-pri svg{width:19px;height:19px}
 .barra-contacto{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -485,7 +488,7 @@ function calcularDistancias(){ MOTELES.forEach(m=>{ m.km = dist(YO,m); m.min = M
 const ORBE_WA = '595982702613';
 const ORBE_WA_SUMARSE = 'https://wa.me/595982702613?text=Hola%2C%20tengo%20un%20motel%20y%20quiero%20sumarlo%20a%20Motel%20Cerca%20%28fotos%2C%20precios%20y%20WhatsApp%29.%20El%20motel%20se%20llama%3A%20';
 const orbeWaAviso = m => `https://wa.me/${ORBE_WA}?text=${encodeURIComponent(`Hola, vi en Motel Cerca el motel ${m.nombre} (${m.zona}). Les cuento si sigue abierto: `)}`;
-const orbeWaFicha = m => `https://wa.me/${ORBE_WA}?text=${encodeURIComponent(`Hola, soy de ${m.nombre} (${m.zona}) y quiero completar nuestra ficha en Motel Cerca: fotos, precios y WhatsApp.`)}`;
+const orbeWaFicha = m => `https://wa.me/${ORBE_WA}?text=${encodeURIComponent(`Hola, Motel Cerca. Soy dueño o encargado de ${m.nombre} (${m.zona}) y quiero completar nuestra ficha: fotos, precios y WhatsApp.`)}`;
 const CFG = window.MC_CONFIG || {};
 // Programas pesados: se bajan solo cuando hacen falta (la base, si está configurada; el mapa, cuando se ve)
 const cargados = {};
@@ -739,7 +742,7 @@ function vistaMotel(id){
           <div class="hab-foto" id="hab-foto"></div>
           <div class="turnos" id="turnos"></div>
           <p class="aviso-precios">${m.precios_origen ? `Precios según ${esc(m.precios_origen)}${m.precios_fecha?` (${fechaCorta(m.precios_fecha)})`:''}. ` : ''}Pueden cambiar: confirmalos con el motel.</p>`
-          : `<div class="nota">${ico('i-reloj')}<div>Este motel todavía no publicó sus precios. ${m.wa||m.tel ? 'Consultalos por WhatsApp o llamando.' : ''}</div></div>
+          : `<div class="nota">${ico('i-reloj')}<div>Este motel todavía no publicó sus precios. ${m.wa&&m.tel ? 'Consultalos por WhatsApp o llamando al motel.' : m.wa ? 'Consultalos por WhatsApp con el motel.' : m.tel ? 'Consultalos llamando al motel.' : ''}</div></div>
             ${Object.keys(m.fotos_hab).length ? `<div class="habs">${Object.entries(m.fotos_hab).map(([t,f])=>`<figure class="hab-card">${foto(f,t)}<figcaption><b>${esc(t)}</b><small>Consultá el precio</small></figcaption></figure>`).join('')}</div>` : ''}`}
         </div>
         ${m.comod.length ? `<div class="bloque"><h2>Lo que tiene</h2><div class="comod">${m.comod.map(c=>`<div>${ico(COMOD[c][1])}${COMOD[c][0]}</div>`).join('')}</div></div>` : ''}
@@ -753,7 +756,9 @@ function vistaMotel(id){
             ${redes.length ? `<div>${ico('i-ayuda')}<span><small>Redes</small>${redes.map(([n,u])=>`<a class="enlace" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</span></div>` : ''}
           </div>
           <div class="mini-mapa" id="mini-mapa"></div>
-          <p class="aviso-precios">${m.ficha_del_dueno ? 'Datos cargados por el propio motel.' : 'Datos públicos en verificación.'} ¿Sos el dueño? <a class="enlace" href="${orbeWaFicha(m)}" target="_blank" rel="noopener">Escribinos por WhatsApp para completar tu ficha</a>.</p>
+          <p class="aviso-precios">${m.ficha_del_dueno ? 'Datos cargados por el propio motel.' : 'Datos públicos en verificación.'}</p>
+          <div class="dueno-ficha"><p>Solo para dueños: este WhatsApp es de Motel Cerca, no del motel.${m.tel ? ` Para hablar con el motel, llamá al <a class="enlace" href="tel:${telLink(m.tel)}">${esc(m.tel)}</a>.` : m.wa ? ' Para hablar con el motel, usá el botón WhatsApp de arriba.' : ' Todavía no tenemos un contacto de este motel.'}</p>
+          <a class="btn-sec" href="${orbeWaFicha(m)}" target="_blank" rel="noopener">Soy el dueño: completar mi ficha</a></div>
         </div>
       </aside></div>
     </article>
